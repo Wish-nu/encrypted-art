@@ -1,5 +1,7 @@
 # Encrypted Art
 
+**[Open the live website](https://wish-nu.github.io/encrypted-art/)**
+
 Turns a picture into a gray silhouette made of 0s and 1s, where those digits are your encrypted message. You lock it with your friend's public key, and only their private key opens it.
 
 ![A hot-air balloon as a gray silhouette of 0s and 1s](screenshots/art.png)
@@ -10,9 +12,9 @@ It is one web page that runs entirely in the browser. Nothing is uploaded: the d
 
 ## Use it
 
-Open `dist/encrypted-art.html` in a current browser. It works offline.
+Open [the website](https://wish-nu.github.io/encrypted-art/), or download `dist/encrypted-art.html` and open it in a current browser. The file works offline.
 
-Chat apps and file previews often block the code in a page. You then see a notice instead of the app: save the file and open it in Chrome or another browser. On an iPhone or iPad, use a web link to a hosted copy instead of the file.
+Chat apps and file previews often block the code in a page. You then see a notice instead of the app: save the file and open it in Chrome or another browser. On an iPhone or iPad, use [the website](https://wish-nu.github.io/encrypted-art/) instead of the file.
 
 1. **Your friend makes keys** under My keys, saves the private key in a password manager and sends you the public key.
 2. **You check the key:** call your friend and compare the eight words the app shows. This proves nobody swapped the key on the way.
@@ -34,7 +36,7 @@ A link to a hosted copy can end in `#keys`, `#lock` or `#open` to go straight to
 - **Nothing is saved.** Closing or reloading the page forgets the keys and messages.
 - **A website asks for more trust than a file.** Its host can see who visits, and whoever controls it could change the code. The page links to the one-file app, which stays the same once downloaded.
 
-To put it online, upload everything in `site/` to a static host that uses HTTPS. Copy buttons do not work without HTTPS, except on your own computer.
+The live website is served by GitHub Pages from the `gh-pages` branch, which holds only the built `site/` files. To update it, build and push the new files there. To host your own copy, upload everything in `site/` to a static host that uses HTTPS. Copy buttons do not work without HTTPS, except on your own computer.
 
 ## How it works
 
