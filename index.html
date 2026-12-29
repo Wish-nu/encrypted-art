@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Lock a message inside a picture made of 0s and 1s. Only your friend's private key opens it. Everything happens in your browser.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Encrypted Art</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<script src="start.js"></script>
+</head>
+<body>
+<div id="asleep">
+  <h1>The app cannot run here</h1>
+  <p>It needs JavaScript and WebAssembly, and this browser is blocking or missing one of them. Turn them on for this page, or try an up-to-date Chrome, Edge, Firefox or Safari.</p>
+</div>
+<header>
+  <h1>Encrypted Art</h1>
+  <nav role="tablist" aria-label="What to do">
+    <button role="tab" id="tab-keys" aria-controls="keys" aria-selected="false" tabindex="-1">My keys</button>
+    <button role="tab" id="tab-lock" aria-controls="lock" aria-selected="true">Lock a message</button>
+    <button role="tab" id="tab-open" aria-controls="open" aria-selected="false" tabindex="-1">Open a message</button>
+  </nav>
+</header>
+
+<main>
+<section id="keys" role="tabpanel" aria-labelledby="tab-keys" hidden>
+  <div class="desk">
+    <h2>Make keys so that friends can write to you</h2>
+    <p>You get two matching keys. The public key locks messages and is safe to send to anyone. The private key opens them and must stay with you.</p>
+    <button type="button" class="main" id="make-keys">Make my keys</button>
+    <form id="keys-form">
+      <label for="old-key">Already have a private key?</label>
+      <div class="pair">
+        <input id="old-key" type="password" autocomplete="off" placeholder="Paste it here">
+        <button type="button" id="old-go">Use it</button>
+      </div>
+      <p class="status" id="keys-status" role="status"></p>
+    </form>
+  </div>
+  <div class="letter" id="pair" hidden>
+    <h3>Public key: send this to your friend</h3>
+    <div class="pair"><input id="my-public" readonly aria-label="Your public key"><button type="button" id="copy-public">Copy</button></div>
+    <p class="hint">Then call your friend and read them these words, so they know nobody swapped the key on the way:</p>
+    <p class="words" id="my-words"></p>
+    <h3>Private key: never send this to anyone</h3>
+    <div class="pair"><input id="my-private" readonly aria-label="Your private key"><button type="button" id="copy-private">Copy</button></div>
+    <p class="hint">Save it in a password manager now. This page forgets it when you close it, and nobody can recover it for you.</p>
+    <p class="status" id="copy-status" role="status"></p>
+  </div>
+</section>
+
+<section id="lock" role="tabpanel" aria-labelledby="tab-lock">
+  <div class="desk">
+    <h2>Turn a picture into a locked message</h2>
+    <p>Your picture becomes a gray silhouette of 0s and 1s, and those digits are your encrypted message. Only your friend's private key opens it. Nothing is uploaded.</p>
+    <form id="lock-form">
+      <fieldset>
+        <legend>Picture</legend>
+        <div class="choices" id="samples"></div>
+        <label class="file">Use your own picture<input type="file" id="picture" accept="image/*"></label>
+      </fieldset>
+      <label for="find">Silhouette</label>
+      <select id="find">
+        <option value="subject">Main subject</option>
+        <option value="dark">Dark areas</option>
+        <option value="light">Light areas</option>
+      </select>
+      <p class="hint">Colour and detail are removed. Only the forms stay visible.</p>
+      <label for="message">Message</label>
+      <textarea id="message" rows="3" placeholder="Type what only your friend should read"></textarea>
+      <p class="hint" id="room" aria-live="polite"></p>
+      <label for="size">Picture detail</label>
+      <select id="size"></select>
+      <label for="public-key">Your friend's public key</label>
+      <div class="pair">
+        <input id="public-key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="art-public-…">
+        <button type="button" id="use-public" hidden>Use mine</button>
+      </div>
+      <p class="hint" id="key-hint" aria-live="polite"></p>
+      <button type="button" class="main" id="lock-go">Lock message</button>
+      <p class="status" id="lock-status" role="status"></p>
+    </form>
+  </div>
+  <figure>
+    <div class="stamp"><canvas id="art" role="img" aria-label="Your picture drawn in 0s and 1s"></canvas></div>
+    <figcaption id="caption">Preview. No message inside yet.</figcaption>
+    <div class="pair" id="take" hidden>
+      <button class="main" type="button" id="save">Download picture</button>
+      <button type="button" id="copy">Copy picture</button>
+    </div>
+  </figure>
+</section>
+
+<section id="open" role="tabpanel" aria-labelledby="tab-open" hidden>
+  <div class="desk">
+    <h2>Open a message you were sent</h2>
+    <p>The whole picture has to be visible, with at least three of its corner squares. Screenshots and shrunken copies usually work.</p>
+    <form id="open-form">
+      <label class="file drop" id="drop">Choose, drop or paste the picture<input type="file" id="received" accept="image/*"></label>
+      <p class="status" id="found" role="status"></p>
+      <label for="private-key">Your private key</label>
+      <div class="pair">
+        <input id="private-key" type="password" autocomplete="off" placeholder="art-private-…">
+        <button type="button" id="use-private" hidden>Use mine</button>
+      </div>
+      <button type="button" class="main" id="open-go">Open message</button>
+      <p class="status" id="open-status" role="status"></p>
+    </form>
+  </div>
+  <div class="letter" id="letter"><p id="text">Your message will appear here.</p></div>
+</section>
+
+</main>
+<footer><strong>What this app cannot hide:</strong> that you sent a picture full of digits, the outline of your picture, and anything on a phone or computer someone else controls. It has not been independently reviewed. For real secrets, use Signal.
+  <p><strong>On this website:</strong> your messages, keys and pictures stay in your browser. The host can still see that you visited, and whoever controls the site could change its code. <a href="encrypted-art.html" download>Download the offline copy</a> to keep a version that nobody can change later. <a href="licences.txt">Licences</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+document.documentElement.classList.add("starting");addEventListener("error",()=>{const c=document.documentElement.classList;if(!c.contains("running"))c.remove("starting")})
