@@ -24,6 +24,18 @@ A link to a hosted copy can end in `#keys`, `#lock` or `#open` to go straight to
 
 ![Locking a message](screenshots/lock.png)
 
+## The website version
+
+`npm run build` also makes `site/`, the same app as a small website. It is only plain files, so there is no server program and no database. Open `site/index.html` in a browser, or run `npm start` and open http://localhost:8080 to see it as a website. That address works only on your own computer.
+
+![The website version](screenshots/website.png)
+
+- **Nothing you type leaves the browser.** The page's own rules block it from sending data, and a test checks that locking and opening a message makes no network request.
+- **Nothing is saved.** Closing or reloading the page forgets the keys and messages.
+- **A website asks for more trust than a file.** Its host can see who visits, and whoever controls it could change the code. The page links to the one-file app, which stays the same once downloaded.
+
+To put it online, upload everything in `site/` to a static host that uses HTTPS. Copy buttons do not work without HTTPS, except on your own computer.
+
 ## How it works
 
 | Step | Tool | Why |
@@ -75,7 +87,7 @@ npm run build
 npm test
 ```
 
-The page test uses Chrome or Chromium. If it finds neither, run `npx playwright install chromium`.
+The page tests use Chrome or Chromium. If they find neither, run `npx playwright install chromium`.
 
 | File | What it does |
 | --- | --- |
@@ -84,6 +96,8 @@ The page test uses Chrome or Chromium. If it finds neither, run `npx playwright 
 | `src/repair.js` | Repair data |
 | `src/picture.js` | Drawing and reading the digits |
 | `src/app.js` | The page itself |
+| `build.js` | Makes the one-file app and the website |
+| `serve.js` | Shows the website on your own computer |
 
 ## Credits
 

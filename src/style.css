@@ -58,3 +58,5 @@ figcaption{margin:12px 0;font-weight:550}
 #asleep h1{font-size:clamp(32px,7vw,46px);margin-bottom:16px}
 #asleep li{margin-bottom:10px}
 html:not(.starting) header,html:not(.starting) main,html:not(.starting) footer,.starting #asleep{display:none}
+footer p{margin:12px 0 0;max-width:none}
+footer a{color:inherit;font-weight:650}
